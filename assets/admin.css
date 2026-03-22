@@ -1,0 +1,91 @@
+/* WP Chat Bot — Admin CSS v2 */
+
+.wpcb-wrap h1 { margin-bottom: 20px; }
+
+.wpcb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.wpcb-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.wpcb-card h2, .wpcb-card h3 { margin: 0 0 12px; font-size: 15px; }
+.wpcb-card.card-green  { border-left: 4px solid #25D366; }
+.wpcb-card.card-orange { border-left: 4px solid #F0AD4E; }
+.wpcb-card.card-info   { border-left: 4px solid #2271b1; background: #f0f6fc; }
+.wpcb-card.card-info ul { margin: 6px 0; padding-left: 18px; }
+.wpcb-card.card-info li { margin-bottom: 3px; }
+
+/* Schedule table */
+.wpcb-schedule-table { width: 100%; border-collapse: collapse; }
+.wpcb-schedule-table th,
+.wpcb-schedule-table td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; }
+.wpcb-schedule-table th { font-weight: 600; background: #f9f9f9; }
+.wpcb-schedule-table tr.day-disabled td { opacity: .4; }
+.wpcb-time  { width: 100px; }
+.wpcb-date  { margin-right: 8px; }
+
+/* Toggle */
+.wpcb-toggle { position:relative;display:inline-block;width:42px;height:24px; }
+.wpcb-toggle input { opacity:0;width:0;height:0; }
+.wpcb-toggle-slider {
+  position:absolute;inset:0;background:#ccc;border-radius:24px;cursor:pointer;transition:.2s;
+}
+.wpcb-toggle-slider:before {
+  content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;
+  background:#fff;border-radius:50%;transition:.2s;
+}
+.wpcb-toggle input:checked + .wpcb-toggle-slider { background:#25D366; }
+.wpcb-toggle input:checked + .wpcb-toggle-slider:before { transform:translateX(18px); }
+
+/* Status badges */
+.wpcb-status { display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600; }
+.status-open     { background:#d1fae5;color:#065f46; }
+.status-resolved { background:#dbeafe;color:#1e40af; }
+.status-pending  { background:#fef3c7;color:#92400e; }
+
+/* Holidays */
+.holiday-row { display:flex;align-items:center;gap:8px;margin-bottom:8px; }
+
+/* ── Reglas de fallback ─────────────────────── */
+#wpcb-rules-list { display:flex;flex-direction:column;gap:6px; }
+
+.wpcb-rule-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 8px;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #fff;
+  transition: background .12s, opacity .12s;
+}
+.wpcb-rule-row:hover { background: #fafafa; }
+.wpcb-rule-row.rule-off { opacity: .45; }
+
+.rule-drag   { cursor: grab; font-size: 18px; color: #bbb; padding-top: 5px; flex-shrink:0; user-select:none; }
+.rule-toggle-wrap { flex-shrink:0;padding-top:5px; }
+.rule-content { flex:1;display:flex;flex-direction:column;gap:6px; }
+.rule-del { flex-shrink:0; }
+
+.rule-kw, .rule-reply {
+  font-size: 13px !important;
+  padding: 5px 8px !important;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.rule-reply { resize: vertical; min-height: 52px; }
+
+/* Test output */
+#wpcb-test-output { line-height: 1.5; }
+
+/* Color picker sync */
+#wpcb-color-text { margin-left: 8px; width: 80px !important; }
